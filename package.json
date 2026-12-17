@@ -1,0 +1,14 @@
+{
+  "name": "signal-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "브라우저에서 검색과 답변·인용 신호를 진단하고 배포용 수정 파일을 생성하는 워크벤치",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check": "npm run build && npm test"
+  }
+}

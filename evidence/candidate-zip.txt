@@ -1,0 +1,5 @@
+default HTML demo: matches archived browser digest 226089f549c229c70a523541c3e5a7cd90d6da0fcbd8eaaa4b1cddd69a3ed712
+HTML 7/7 files verified (CRC + UTF-8); matched generator bytes; scores: {'seo': 100, 'aeo': 100, 'geo': 100}
+Markdown 7/7 files verified (CRC + UTF-8); matched generator bytes; scores: {'seo': 75, 'aeo': 50, 'geo': 75}
+metadata 7/7 files verified (CRC + UTF-8); matched generator bytes; scores: {'seo': 88, 'aeo': 100, 'geo': 0}
+SUCCESS

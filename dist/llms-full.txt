@@ -1,0 +1,57 @@
+# Signal Workbench
+
+> HTML·마크다운과 메타 정보를 분석해 검색·답변·인용 신호를 진단하고 수정 파일을 생성합니다.
+
+무료 브라우저 도구입니다. 문서만 분석하며 순위나 인용을 보장하지 않습니다.
+
+## 사용 방법
+
+1. HTML, 마크다운, 메타 중 원문 형식을 선택하고 샘플을 불러오거나 공개할 문서를 붙여넣으세요.
+2. 페이지 URL과 핵심 엔티티를 입력하세요. 현재 사이트의 robots.txt와 llms.txt가 있다면 해당 내용을 추가하세요.
+3. 진단 결과에서 수정할 항목을 펼쳐 근거와 제안을 읽으세요. 원문 또는 메타 정보를 고치면 점수가 다시 계산됩니다.
+4. 생성 파일에서 검색과 모델 학습 정책을 따로 정하세요. 내용과 경고를 검토하고 파일을 개별 저장하거나 전체 ZIP으로 내려받으세요.
+
+## 진단 항목
+
+- SEO (검색 결과가 다른 주소를 가리킬 때): 제목, 설명, OG, 대표 URL, 제목 순서, 이미지 대체 텍스트
+- AEO (첫 문단에 답이 없을 때): 40~60자 첫 답변, 질문형 제목, FAQPage, HowTo
+- GEO (수치의 근거와 주체가 불분명할 때): 엔티티 밀도, 수치·표, JSON-LD, AI 크롤러 규칙, llms.txt
+
+## 결과 7종
+
+head.html, llms.txt, llms-full.txt, robots.txt, schema.jsonld, faq.html, comparison.html
+
+## FAQ
+
+### 점수는 무엇을 뜻하나요?
+
+입력한 문서에서 점검 기준을 충족한 비율입니다. 통과는 1점, 개선은 0.5점, 수정은 0점으로 계산하고 제외 항목을 뺀 뒤 100점으로 환산합니다. 검색 순위나 AI 인용 확률이 아닙니다.
+
+### URL만 넣어도 사이트를 검사하나요?
+
+아니요. 입력한 문서와 설정만 검사합니다. URL은 대표 주소 비교와 파일 생성에 쓰며 사이트에 접속하지 않습니다.
+
+### 첫 답변은 왜 40~60자를 권장하나요?
+
+핵심 결론을 첫 문단에 넣도록 돕는 편집 기준입니다. 검색 엔진의 필수 조건은 아니며, 필요한 조건이나 예외를 글자 수에 맞춰 지우지 마세요.
+
+### AI 검색을 허용하면 모델 학습도 허용되나요?
+
+아니요. 생성기의 검색용 정책과 학습용 정책은 별개입니다. OAI-SearchBot과 GPTBot의 규칙을 따로 정할 수 있습니다. 접근 제한이 필요한 자료는 로그인 등으로 보호하세요.
+
+### 입력한 자료는 어디에 저장되나요?
+
+분석은 브라우저 안에서 처리하며 입력 내용을 서버로 전송하지 않습니다. 새로고침 전에 필요한 결과를 저장하세요. 내려받은 파일에는 원문의 일부가 들어갈 수 있습니다.
+
+### 생성한 파일을 그대로 배포해도 되나요?
+
+먼저 기존 파일과 비교하세요. 대표 주소, 공개 가능한 정보, 실제 본문과 구조화 데이터의 일치 여부를 확인하세요. robots.txt는 해당 호스트의 루트에서 관리해야 합니다.
+
+## 참고 문서
+
+- [Google 검색과 AI 기능](https://developers.google.com/search/docs/appearance/ai-features)
+- [robots.txt 적용 범위](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)
+- [OpenAI](https://developers.openai.com/api/docs/bots/)
+- [Anthropic](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+- [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers)
+- [llms.txt 제안서](https://llmstxt.org/)

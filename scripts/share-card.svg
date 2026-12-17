@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+ <rect width="1200" height="630" fill="#f6f8f7"/>
+ <rect x="56" y="56" width="1088" height="518" rx="26" fill="#006d62"/>
+ <g font-family="Noto Sans CJK KR,sans-serif" font-weight="700" fill="#fff">
+  <text x="116" y="162" font-size="32">Signal Workbench</text>
+  <text x="112" y="332" font-size="75" letter-spacing="-3">SEO · AEO · GEO</text>
+  <text x="112" y="422" font-size="66" letter-spacing="-3">문서 진단과 수정 파일</text>
+  <text x="116" y="510" font-size="26" fill="#cef1e6">HTML · 마크다운 · 메타 정보</text>
+ </g>
+ <g stroke-width="35" stroke-linecap="round" stroke="#fff" fill="none"><path d="M840 436H1051M853 360V318M946 360V262M1038 360V206"/></g>
+</svg>

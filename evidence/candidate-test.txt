@@ -1,0 +1,65 @@
+
+> signal-workbench@1.0.0 test
+> node --test
+
+✔ analysis: stable input, explicit SEO/AEO/GEO check identifiers and concrete diagnostics (8.064399ms)
+✔ analysis: scores reproducible across input formats, excluding inapplicable rules (6.32632ms)
+✔ HTML: reordered attributes and semantic table (0.48298ms)
+✔ HTML: one H1, skipped heading level, missing alt, relative canonical and missing OG image cause specific non-pass results (1.989217ms)
+✔ HTML: text extraction excludes comments, script, style; decodes entity references (0.961552ms)
+✔ AEO: a real @graph contains three distinct types; malformed JSON is not a valid schema (1.730214ms)
+✔ AEO: visible steps and FAQ without markup must not score a schema pass (0.929392ms)
+✔ AEO: answer boundary 39 Korean characters (0.798388ms)
+✔ AEO: answer boundary 40 Korean characters (0.667013ms)
+✔ AEO: answer boundary 60 Korean characters (0.559573ms)
+✔ AEO: answer boundary 61 Korean characters (0.454838ms)
+✔ GEO: metadata year and heading numbers alone are not evidence of a statistic (0.537252ms)
+✔ GEO: explicit entities and public robot allowance; blocked names should not pass (1.932501ms)
+✔ Markdown: structures, image text, numbered steps, FAQ and raw links retained (1.92102ms)
+✔ Markdown: examples inside code fences do not create real headings or tables (0.24171ms)
+✔ Meta input: line-oriented, JSON and actual head fragments (1.595664ms)
+✔ Explicit overrides take precedence over extracted page data; blank override keeps source (0.960429ms)
+✔ Overlength source produces explicit warning instead of silent success (30.769223ms)
+✔ GEO: search policy honors named crawler groups and longer path-specific allowance (2.807993ms)
+✔ HTML: decorative empty alt is not a missing alt (0.20927ms)
+✔ Markdown: front matter fields and nested metadata names, not page URL spoofing canonical (0.329294ms)
+✔ GEO: changing only a citation from a second paragraph to the claim improves the assessment (0.45047ms)
+✔ AEO: top-level schema array and mixed valid/invalid markup are differentiated (1.058864ms)
+✔ HTML: skip link and site banner are not the first answer in main content (0.218397ms)
+robots.txt only controls crawlers at the host root: https://qa.example/robots.txt
+✔ build: no configured URL → noindex, no fabricated canonical or sitemap entry (1026.467889ms)
+✔ build: exact base, readable Korean title, metadata, image, canonical and sitemap (2.084255ms)
+✔ build: self-contained public FAQ and comparison table, application/organization/HowTo schema (1.378779ms)
+✔ build: public discovery files and .nojekyll are present; no source tool or test directory (2.481796ms)
+✔ build: explicit controls for the three formats and the export workflow (0.917961ms)
+✔ source guard: no direct network/HTML insertion API calls in shipped JS; no remote script/style loads (5.202216ms)
+✔ server: actual preview entry point and corresponding CSS/module files load below /repo/ (137.401468ms)
+✔ build: production HTML, llms and crawler policy read back as one document (17.81955ms)
+✔ build: requires a public HTTPS base without a query or fragment (252.338791ms)
+✔ generator: exactly seven labelled drafts, LF ended, deterministic, and real exportable UTF-8 archive (8.033371ms)
+✔ generator: head patch readback preserves real title, description, canonical, open graph image (8.137746ms)
+✔ generator: summary and site link form usable llms; full article text is opt-in (4.987234ms)
+✔ generator: per-bot groups separate search from training and overrides win (2.265282ms)
+✔ generator: structured questions and how-to steps match actual content and visible FAQ version (0.38087ms)
+✔ generator: semantic comparison is derived from input values (0.194823ms)
+✔ generator: ordinary special characters round-trip in JSON and are entity-encoded in HTML (1.324078ms)
+✔ generator: partial metadata yields warnings and no invented FAQ, HowTo, ratings or canonical (2.384354ms)
+✔ generator: local filepath and non-web protocol are not published as canonical or image URLs (1.07844ms)
+✔ generator: opt-in does not truncate an answer or invent a qualifying sentence (4.482153ms)
+✔ generator: confidential signed addresses omitted, relative representative image resolved with page origin (2.199399ms)
+✔ generator: search control is independent from training permission (0.650232ms)
+✔ generator: valid multilingual table preserved; ragged data returns a warning and editable template (1.218431ms)
+✔ generator: software and organization only when sourced; no unsupplied rating or offer (1.015993ms)
+✔ shipped sample: html → analysis → drafts → all files read back from ZIP (17.01003ms)
+✔ shipped sample: markdown → analysis → drafts → all files read back from ZIP (8.294227ms)
+✔ shipped sample: meta → analysis → drafts → all files read back from ZIP (2.085908ms)
+✔ ZIP: independent reader checks both headers, directory offsets, zlib CRC and exact UTF-8 text (9.251241ms)
+✔ ZIP: rejects duplicate names, paths, Windows reserved names, non-text entries, invalid count (0.60661ms)
+ℹ tests 52
+ℹ suites 0
+ℹ pass 52
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1658.553231

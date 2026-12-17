@@ -1,0 +1,27 @@
+/* Public, crawlable instructions below the interactive tool */
+.sw-guide {color:#132e2b;max-width:1440px;width:calc(100% - 2 * clamp(16px, 3vw, 48px));margin:42px auto 10px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;font-size:15px}
+.sw-guide :is(h2,h3,p,ol,figure,figcaption,div) {margin:0}
+.sw-guide h2 {font-size:clamp(19px,2.1vw,24px);line-height:1.4;font-weight:760;letter-spacing:-.035em}
+.sw-guide h3 {font-size:16px;font-weight:700;line-height:1.55;letter-spacing:-.025em}
+.sw-guide p {color:#3b5754;margin-top:5px}
+.sw-guide a {color:#006d62;text-decoration:underline;text-underline-offset:3px}
+.sw-guide a:hover,.sw-guide a:focus-visible {text-decoration-thickness:2px}
+.sw-guide a:focus-visible {outline:2px solid #006d62;outline-offset:4px}
+.sw-guide .sw-guide-grid {display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,72px);border-top:1px solid #c2d1ce;padding-top:28px}
+.sw-guide .sw-guide-grid>section {min-width:0}
+.sw-guide ol {padding-left:1.4em;margin:14px 0 24px}
+.sw-guide li {padding-left:3px;margin:10px 0}
+.sw-guide li::marker {color:#006d62;font-weight:700}
+.sw-guide table {width:100%;table-layout:fixed;border-spacing:0;border-collapse:collapse;font-size:14px;margin-top:12px;text-align:left}
+.sw-guide col:first-child {width:16%}
+.sw-guide col:nth-child(2) {width:36%}
+.sw-guide caption {text-align:left;color:#3b5754;font-size:14px;margin-bottom:10px}
+.sw-guide :is(th,td) {text-align:left;vertical-align:top;border-bottom:1px solid #cbd9d6;padding:11px 7px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+.sw-guide th {color:#006d62;font-weight:700}
+.sw-guide thead th {background:#e7efed;border-top:1px solid #cbd9d6;color:#264640}
+.sw-guide .sw-guide-answer {margin-top:16px}
+.sw-guide .sw-guide-links {display:flex;align-items:baseline;gap:10px 20px;flex-wrap:wrap;margin:28px 0 22px;padding-top:16px;border-top:1px solid #cbd9d6;font-size:14px}
+.sw-guide :is([id],h2) {scroll-margin-top:80px}
+@media(max-width:900px) {.sw-guide .sw-guide-grid{grid-template-columns:1fr}.sw-guide{margin-top:30px}}
+@media(max-width:480px) {.sw-guide{font-size:14px}.sw-guide :is(th,td){padding:9px 4px;font-size:13px}.sw-guide .sw-guide-links{gap:12px 16px}}
+@media print {.sw-guide {display:none}}

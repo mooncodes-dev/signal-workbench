@@ -1,0 +1,9 @@
+Signal Workbench · 15 files · preview / noindex → [temp]/tmptqhqnaq0/preview
+Signal Workbench · 15 files · https://writer.example/ → [temp]/tmptqhqnaq0/site 0
+Signal Workbench · 15 files · https://writer.example/example-repo/ → [temp]/tmptqhqnaq0/site 1
+robots.txt only controls crawlers at the host root: https://writer.example/robots.txt
+packaged dist exactly matches rebuild: 15 files
+validated noindex preview; 5 assets; 2483 static text chars; 1 JSON-LD scripts
+validated https://writer.example/; 5 assets; 2483 static text chars; 1 JSON-LD scripts
+validated https://writer.example/example-repo/; 5 assets; 2483 static text chars; 1 JSON-LD scripts
+SUCCESS

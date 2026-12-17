@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--SIGNAL_HEAD-->
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <a href="#source" class="skip-link">원문 입력으로 건너뛰기</a>
+  <header class="appbar">
+    <div class="page appbar-inner">
+      <a class="brand" href="#workspace"><img width="34" height="34" src="./icon.svg" alt="">Signal Workbench</a>
+      <div class="nav-group">
+        <span class="privacy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 4 8 8 10 4-2 8-6 8-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>입력은 이 브라우저에서만 처리</span>
+        <nav aria-label="도움말"><a href="#guide">사용법</a><a href="#faq">FAQ</a></nav>
+      </div>
+    </div>
+  </header>
+  <main id="workspace">
+    <div class="page">
+      <div class="intro">
+        <div><h1>SEO · AEO · GEO 진단</h1>
+          <p>HTML·마크다운과 메타 정보를 분석해 검색·답변·인용 신호를 진단하고 수정 파일을 생성합니다.</p>
+        </div>
+        <button class="btn primary" id="bundle" type="button" disabled>
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>전체 ZIP 내보내기
+        </button>
+      </div>
+      <div class="notice" id="startup">분석기가 열리지 않으면 웹 서버에서 접속했는지, 자바스크립트가 켜져 있는지 확인하세요. 아래 사용법과 FAQ는 바로 읽을 수 있습니다.</div>
+      <div class="bench" id="bench" hidden>
+        <section class="input-pane" id="inputPane" aria-labelledby="sourceTitle">
+          <div class="bar input-bar">
+            <h2 id="sourceTitle"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M14 3H5v18h14V8Zm0 0v6h5M9 13h6M9 17h4"/></svg>원문 <span id="sampleBadge">예시</span></h2>
+            <div class="actions">
+              <button type="button" class="link-btn" id="loadSample">샘플 불러오기</button>
+              <button type="button" class="link-btn muted" id="clear">비우기</button>
+            </div>
+          </div>
+          <div id="inputs">
+            <div class="editor-tabs" role="tablist" aria-label="입력 형식별 작업 공간">
+              <button type="button" role="tab" id="htmlTab" aria-controls="sourcePanel" aria-selected="true" data-format="html">HTML</button>
+              <button type="button" role="tab" id="markdownTab" aria-controls="sourcePanel" aria-selected="false" tabindex="-1" data-format="markdown">마크다운</button>
+              <button type="button" role="tab" id="metaTab" aria-controls="sourcePanel" aria-selected="false" tabindex="-1" data-format="meta">메타</button>
+            </div>
+            <div id="sourcePanel" role="tabpanel" aria-labelledby="htmlTab">
+              <div class="editor" id="editor">
+                <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+                <textarea id="source" name="source" rows="14" class="mono" aria-label="HTML 원문" aria-describedby="inputNote" placeholder="페이지의 HTML을 여기에 붙여넣으세요." wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              </div>
+              <div class="editor-status">
+                <span id="sourceStats"></span>
+                <label class="option"><input type="checkbox" id="wrap">자동 줄바꿈</label>
+              </div>
+              <p id="inputNote" class="hint">탭마다 입력을 따로 유지합니다. 새로고침하면 사라집니다.</p>
+              <div class="url-row">
+                <label for="url">페이지 URL</label>
+                <input type="url" id="url" name="url" autocomplete="off" placeholder="https://example.org/guide" spellcheck="false" aria-describedby="urlNote">
+              </div>
+              <p class="hint" id="urlNote">URL은 파일 생성과 검사 기준입니다. 페이지를 방문하지 않습니다.</p>
+              <details class="settings">
+                <summary>메타 정보 보완 <span id="metaCount"></span></summary>
+                <div class="fields">
+                  <p class="hint">입력한 값으로 원문 정보를 대체해 진단합니다. 비워 두면 원문을 사용합니다.</p>
+                  <label>페이지 제목<input name="title" type="text" placeholder="검색 결과에 표시할 제목"></label>
+                  <label>페이지 설명<textarea name="description" rows="3" placeholder="주요 내용과 대상 독자를 구체적으로 적으세요."></textarea></label>
+                  <label>사이트 이름<input name="siteName" type="text" placeholder="서비스 또는 발행처"></label>
+                  <label>대표 URL (canonical)<input type="url" name="canonical" placeholder="https://example.org/guide" spellcheck="false"></label>
+                  <label>OG 제목<input name="ogTitle" type="text"></label>
+                  <label>OG 설명<textarea name="ogDescription" rows="2"></textarea></label>
+                  <label>OG 이미지 URL<input name="image" type="url" placeholder="https://example.org/cover.png" spellcheck="false"></label>
+                  <label>OG 페이지 URL<input name="ogUrl" type="url" placeholder="https://example.org/guide" spellcheck="false"></label>
+                  <label>핵심 엔티티<input name="entities" type="text" placeholder="상품명, 회사명, 주제 등 쉼표로 구분"></label>
+                  <label>첫 답변 <span class="counter" id="summaryCount"></span><textarea name="summary" rows="3" placeholder="핵심 답변을 먼저 적으세요. 권장 분량은 40~60자입니다."></textarea></label>
+                </div>
+              </details>
+              <details class="settings">
+                <summary>현재 사이트 파일 <span id="siteCount">robots.txt · llms.txt</span></summary>
+                <div class="fields">
+                  <p class="hint">자동 수집하지 않습니다. 보유한 파일을 붙여넣으면 GEO 진단에 반영됩니다. 생성 파일은 기존 규칙을 덮어쓰거나 합치지 않습니다.</p>
+                  <label>robots.txt<textarea class="mono" name="robots" rows="6" spellcheck="false" placeholder="User-agent: *&#10;Allow: /"></textarea></label>
+                  <label>llms.txt<textarea class="mono" name="llms" rows="6" spellcheck="false" placeholder="# 사이트 이름&#10;&#10;> 사이트 한 줄 설명"></textarea></label>
+                </div>
+              </details>
+            </div>
+          </div>
+          <a class="jump" href="#results">진단과 생성 파일 보기 ↓</a>
+        </section>
+        <section class="output-pane" id="results" aria-label="실시간 진단과 파일 생성">
+          <div class="bar result-bar">
+            <div class="results-tabs" role="tablist" aria-label="결과 보기">
+              <button type="button" id="auditTab" role="tab" aria-controls="auditPanel" aria-selected="true">진단 결과</button>
+              <button type="button" id="generateTab" role="tab" aria-controls="generatePanel" aria-selected="false" tabindex="-1">생성 파일 <span id="fileCount"></span></button>
+            </div>
+            <span id="liveState">분석 중</span>
+          </div>
+          <div id="problem" class="notice" role="alert" hidden></div>
+          <div id="notReady" hidden class="empty">
+            <strong>검사할 원문이 없습니다.</strong>
+            <p>원문을 입력하거나 샘플을 불러오세요.</p>
+            <button class="btn" type="button" id="sampleEmpty">이 형식의 샘플 불러오기</button>
+          </div>
+          <div id="output">
+            <ul id="alerts" class="notice" hidden></ul>
+            <div id="auditPanel" role="tabpanel" aria-labelledby="auditTab">
+              <div class="scores">
+                <div class="score-heading">
+                  <h2>영역별 점수 <span>100점 기준</span></h2>
+                  <button type="button" id="criteria" class="link-btn muted" aria-haspopup="dialog">채점 기준 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.3c-1 .7-1.5 1-1.5 2.2m0 3v.1"/></svg></button>
+                </div>
+                <div id="metrics"></div>
+              </div>
+              <div class="filters">
+                <div class="actions" role="group" aria-label="점검 상태 필터">
+                  <button type="button" id="issuesOnly" aria-pressed="true">수정 필요 <span id="issueCount"></span></button>
+                  <button type="button" id="allChecks" aria-pressed="false">전체 <span id="checkCount"></span></button>
+                </div>
+                <select aria-label="진단 영역" id="areaFilter">
+                  <option value="">모든 영역</option>
+                  <option value="seo">SEO</option>
+                  <option value="aeo">AEO</option>
+                  <option value="geo">GEO</option>
+                </select>
+              </div>
+              <div id="findings" role="region" aria-label="세부 점검 항목" tabindex="0"></div>
+            </div>
+            <div id="generatePanel" role="tabpanel" aria-labelledby="generateTab" hidden>
+              <div class="file-section">
+                <h2>수정 파일 <span>배포 전 검토용 초안</span></h2>
+                <p class="hint">원문에서 추출한 정보가 포함됩니다. 공개 가능한 내용인지 검토하세요. 원본 사이트는 변경되지 않습니다.</p>
+                <div class="file-picker" id="filePicker" role="group" aria-label="생성 파일 선택"></div>
+                <div class="file-bar">
+                  <strong id="fileLabel"></strong>
+                  <div class="actions"><button type="button" id="copyFile" class="link-btn">복사</button><button type="button" id="getFile" class="link-btn">다운로드</button></div>
+                </div>
+                <textarea class="mono" id="fileContent" readonly rows="9" spellcheck="false" aria-label="선택 파일 내용"></textarea>
+                <ul id="fileWarnings" class="notice" hidden></ul>
+              </div>
+              <div class="export-options" id="policy">
+                <h3>생성 옵션</h3>
+                <label class="option"><input type="checkbox" id="allowSearch" checked><span>검색용 크롤러 허용<small>OAI-SearchBot · Claude-SearchBot · PerplexityBot</small></span></label>
+                <label class="option"><input type="checkbox" id="allowTraining"><span>모델 학습용 크롤러 허용<small>GPTBot · ClaudeBot</small></span></label>
+                <label class="option"><input type="checkbox" id="includeFullText"><span>llms-full.txt에 공개할 본문 포함<small>개인정보·비공개 문서·저작권을 먼저 확인하세요.</small></span></label>
+                <p class="hint">robots.txt는 도메인 루트에 적용되는 초안입니다. 기존 규칙과 대조하세요. 접근 권한을 보호하는 기능은 아닙니다.</p>
+                <button type="button" class="btn primary" id="exportBottom">전체 ZIP 내보내기</button>
+              </div>
+            </div>
+          </div>
+          <a class="jump" href="#inputPane">원문 입력으로 ↑</a>
+        </section>
+      </div>
+      <p class="disclaimer">점수는 입력 자료에 대한 편집용 지표입니다. 실제 검색 순위나 AI 답변 인용 여부를 예측하지 않습니다.</p>
+    </div>
+    <!--SIGNAL_GUIDE-->
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <form method="dialog">
+      <header><h2 id="modalTitle">안내</h2><button class="link-btn" type="submit" value="cancel" aria-label="닫기" autofocus>닫기</button></header>
+      <div id="modalBody"></div>
+      <footer id="modalActions"><button class="btn" type="submit" value="cancel">취소</button><button class="btn primary" type="button" id="confirmAction">확인</button></footer>
+    </form>
+  </dialog>
+  <div id="srStatus" class="sr" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
