@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEO·AEO·GEO 진단 및 수정 파일 생성기 | Signal Workbench</title>
+  <meta name="description" content="HTML·마크다운과 메타 정보를 브라우저에서 진단하세요. 제목·대표 URL·첫 답변·AI 크롤러 규칙을 점검하고 메타 태그, FAQ, JSON-LD, robots.txt 등 수정 파일 7개를 받으세요.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#006d62">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="Signal Workbench">
+  <meta property="og:title" content="SEO·AEO·GEO 진단 및 수정 파일 생성기 | Signal Workbench">
+  <meta property="og:description" content="HTML·마크다운과 메타 정보를 브라우저에서 진단하세요. 제목·대표 URL·첫 답변·AI 크롤러 규칙을 점검하고 메타 태그, FAQ, JSON-LD, robots.txt 등 수정 파일 7개를 받으세요.">
+  <meta property="og:image" content="https://mooncodes-dev.github.io/signal-workbench/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Signal Workbench: SEO·AEO·GEO 문서 진단과 수정 파일">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://mooncodes-dev.github.io/signal-workbench/">
+  <meta property="og:url" content="https://mooncodes-dev.github.io/signal-workbench/">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="describedby" href="./llms.txt">
+  <link rel="alternate" type="text/markdown" href="./llms-full.txt">
+  <link rel="stylesheet" href="./guide.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mooncodes-dev.github.io/signal-workbench/#publisher","name":"Signal Workbench","url":"https://mooncodes-dev.github.io/signal-workbench/","logo":"https://mooncodes-dev.github.io/signal-workbench/icon.svg"},{"@type":"SoftwareApplication","@id":"https://mooncodes-dev.github.io/signal-workbench/#software","url":"https://mooncodes-dev.github.io/signal-workbench/","name":"Signal Workbench","applicationCategory":"DeveloperApplication","operatingSystem":"Web","inLanguage":"ko","description":"HTML·마크다운과 메타 정보를 브라우저에서 진단하세요. 제목·대표 URL·첫 답변·AI 크롤러 규칙을 점검하고 메타 태그, FAQ, JSON-LD, robots.txt 등 수정 파일 7개를 받으세요.","publisher":{"@id":"https://mooncodes-dev.github.io/signal-workbench/#publisher"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"isAccessibleForFree":true,"featureList":["SEO: 제목, 설명, OG, 대표 URL, 제목 순서, 이미지 대체 텍스트","AEO: 40~60자 첫 답변, 질문형 제목, FAQPage, HowTo","GEO: 엔티티 밀도, 수치·표, JSON-LD, AI 크롤러 규칙, llms.txt"]},{"@type":"FAQPage","@id":"https://mooncodes-dev.github.io/signal-workbench/#faq","inLanguage":"ko","about":{"@id":"https://mooncodes-dev.github.io/signal-workbench/#software"},"mainEntity":[{"@type":"Question","name":"점수는 무엇을 뜻하나요?","acceptedAnswer":{"@type":"Answer","text":"입력한 문서에서 점검 기준을 충족한 비율입니다. 통과는 1점, 개선은 0.5점, 수정은 0점으로 계산하고 제외 항목을 뺀 뒤 100점으로 환산합니다. 검색 순위나 AI 인용 확률이 아닙니다."}},{"@type":"Question","name":"URL만 넣어도 사이트를 검사하나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 입력한 문서와 설정만 검사합니다. URL은 대표 주소 비교와 파일 생성에 쓰며 사이트에 접속하지 않습니다."}},{"@type":"Question","name":"첫 답변은 왜 40~60자를 권장하나요?","acceptedAnswer":{"@type":"Answer","text":"핵심 결론을 첫 문단에 넣도록 돕는 편집 기준입니다. 검색 엔진의 필수 조건은 아니며, 필요한 조건이나 예외를 글자 수에 맞춰 지우지 마세요."}},{"@type":"Question","name":"AI 검색을 허용하면 모델 학습도 허용되나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 생성기의 검색용 정책과 학습용 정책은 별개입니다. OAI-SearchBot과 GPTBot의 규칙을 따로 정할 수 있습니다. 접근 제한이 필요한 자료는 로그인 등으로 보호하세요."}},{"@type":"Question","name":"입력한 자료는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"분석은 브라우저 안에서 처리하며 입력 내용을 서버로 전송하지 않습니다. 새로고침 전에 필요한 결과를 저장하세요. 내려받은 파일에는 원문의 일부가 들어갈 수 있습니다."}},{"@type":"Question","name":"생성한 파일을 그대로 배포해도 되나요?","acceptedAnswer":{"@type":"Answer","text":"먼저 기존 파일과 비교하세요. 대표 주소, 공개 가능한 정보, 실제 본문과 구조화 데이터의 일치 여부를 확인하세요. robots.txt는 해당 호스트의 루트에서 관리해야 합니다."}}]},{"@type":"HowTo","@id":"https://mooncodes-dev.github.io/signal-workbench/#guide","name":"문서를 진단하고 수정 파일을 받는 방법","inLanguage":"ko","step":[{"@type":"HowToStep","position":1,"text":"HTML, 마크다운, 메타 중 원문 형식을 선택하고 샘플을 불러오거나 공개할 문서를 붙여넣으세요."},{"@type":"HowToStep","position":2,"text":"페이지 URL과 핵심 엔티티를 입력하세요. 현재 사이트의 robots.txt와 llms.txt가 있다면 해당 내용을 추가하세요."},{"@type":"HowToStep","position":3,"text":"진단 결과에서 수정할 항목을 펼쳐 근거와 제안을 읽으세요. 원문 또는 메타 정보를 고치면 점수가 다시 계산됩니다."},{"@type":"HowToStep","position":4,"text":"생성 파일에서 검색과 모델 학습 정책을 따로 정하세요. 내용과 경고를 검토하고 파일을 개별 저장하거나 전체 ZIP으로 내려받으세요."}]}]}</script>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <a href="#source" class="skip-link">원문 입력으로 건너뛰기</a>
+  <header class="appbar">
+    <div class="page appbar-inner">
+      <a class="brand" href="#workspace"><img width="34" height="34" src="./icon.svg" alt="">Signal Workbench</a>
+      <div class="nav-group">
+        <span class="privacy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4 4 8 8 10 4-2 8-6 8-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>입력은 이 브라우저에서만 처리</span>
+        <nav aria-label="도움말"><a href="#guide">사용법</a><a href="#faq">FAQ</a></nav>
+      </div>
+    </div>
+  </header>
+  <main id="workspace">
+    <div class="page">
+      <div class="intro">
+        <div><h1>SEO · AEO · GEO 진단</h1>
+          <p>HTML·마크다운과 메타 정보를 분석해 검색·답변·인용 신호를 진단하고 수정 파일을 생성합니다.</p>
+        </div>
+        <button class="btn primary" id="bundle" type="button" disabled>
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>전체 ZIP 내보내기
+        </button>
+      </div>
+      <div class="notice" id="startup">분석기가 열리지 않으면 웹 서버에서 접속했는지, 자바스크립트가 켜져 있는지 확인하세요. 아래 사용법과 FAQ는 바로 읽을 수 있습니다.</div>
+      <div class="bench" id="bench" hidden>
+        <section class="input-pane" id="inputPane" aria-labelledby="sourceTitle">
+          <div class="bar input-bar">
+            <h2 id="sourceTitle"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M14 3H5v18h14V8Zm0 0v6h5M9 13h6M9 17h4"/></svg>원문 <span id="sampleBadge">예시</span></h2>
+            <div class="actions">
+              <button type="button" class="link-btn" id="loadSample">샘플 불러오기</button>
+              <button type="button" class="link-btn muted" id="clear">비우기</button>
+            </div>
+          </div>
+          <div id="inputs">
+            <div class="editor-tabs" role="tablist" aria-label="입력 형식별 작업 공간">
+              <button type="button" role="tab" id="htmlTab" aria-controls="sourcePanel" aria-selected="true" data-format="html">HTML</button>
+              <button type="button" role="tab" id="markdownTab" aria-controls="sourcePanel" aria-selected="false" tabindex="-1" data-format="markdown">마크다운</button>
+              <button type="button" role="tab" id="metaTab" aria-controls="sourcePanel" aria-selected="false" tabindex="-1" data-format="meta">메타</button>
+            </div>
+            <div id="sourcePanel" role="tabpanel" aria-labelledby="htmlTab">
+              <div class="editor" id="editor">
+                <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+                <textarea id="source" name="source" rows="14" class="mono" aria-label="HTML 원문" aria-describedby="inputNote" placeholder="페이지의 HTML을 여기에 붙여넣으세요." wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+              </div>
+              <div class="editor-status">
+                <span id="sourceStats"></span>
+                <label class="option"><input type="checkbox" id="wrap">자동 줄바꿈</label>
+              </div>
+              <p id="inputNote" class="hint">탭마다 입력을 따로 유지합니다. 새로고침하면 사라집니다.</p>
+              <div class="url-row">
+                <label for="url">페이지 URL</label>
+                <input type="url" id="url" name="url" autocomplete="off" placeholder="https://example.org/guide" spellcheck="false" aria-describedby="urlNote">
+              </div>
+              <p class="hint" id="urlNote">URL은 파일 생성과 검사 기준입니다. 페이지를 방문하지 않습니다.</p>
+              <details class="settings">
+                <summary>메타 정보 보완 <span id="metaCount"></span></summary>
+                <div class="fields">
+                  <p class="hint">입력한 값으로 원문 정보를 대체해 진단합니다. 비워 두면 원문을 사용합니다.</p>
+                  <label>페이지 제목<input name="title" type="text" placeholder="검색 결과에 표시할 제목"></label>
+                  <label>페이지 설명<textarea name="description" rows="3" placeholder="주요 내용과 대상 독자를 구체적으로 적으세요."></textarea></label>
+                  <label>사이트 이름<input name="siteName" type="text" placeholder="서비스 또는 발행처"></label>
+                  <label>대표 URL (canonical)<input type="url" name="canonical" placeholder="https://example.org/guide" spellcheck="false"></label>
+                  <label>OG 제목<input name="ogTitle" type="text"></label>
+                  <label>OG 설명<textarea name="ogDescription" rows="2"></textarea></label>
+                  <label>OG 이미지 URL<input name="image" type="url" placeholder="https://example.org/cover.png" spellcheck="false"></label>
+                  <label>OG 페이지 URL<input name="ogUrl" type="url" placeholder="https://example.org/guide" spellcheck="false"></label>
+                  <label>핵심 엔티티<input name="entities" type="text" placeholder="상품명, 회사명, 주제 등 쉼표로 구분"></label>
+                  <label>첫 답변 <span class="counter" id="summaryCount"></span><textarea name="summary" rows="3" placeholder="핵심 답변을 먼저 적으세요. 권장 분량은 40~60자입니다."></textarea></label>
+                </div>
+              </details>
+              <details class="settings">
+                <summary>현재 사이트 파일 <span id="siteCount">robots.txt · llms.txt</span></summary>
+                <div class="fields">
+                  <p class="hint">자동 수집하지 않습니다. 보유한 파일을 붙여넣으면 GEO 진단에 반영됩니다. 생성 파일은 기존 규칙을 덮어쓰거나 합치지 않습니다.</p>
+                  <label>robots.txt<textarea class="mono" name="robots" rows="6" spellcheck="false" placeholder="User-agent: *&#10;Allow: /"></textarea></label>
+                  <label>llms.txt<textarea class="mono" name="llms" rows="6" spellcheck="false" placeholder="# 사이트 이름&#10;&#10;> 사이트 한 줄 설명"></textarea></label>
+                </div>
+              </details>
+            </div>
+          </div>
+          <a class="jump" href="#results">진단과 생성 파일 보기 ↓</a>
+        </section>
+        <section class="output-pane" id="results" aria-label="실시간 진단과 파일 생성">
+          <div class="bar result-bar">
+            <div class="results-tabs" role="tablist" aria-label="결과 보기">
+              <button type="button" id="auditTab" role="tab" aria-controls="auditPanel" aria-selected="true">진단 결과</button>
+              <button type="button" id="generateTab" role="tab" aria-controls="generatePanel" aria-selected="false" tabindex="-1">생성 파일 <span id="fileCount"></span></button>
+            </div>
+            <span id="liveState">분석 중</span>
+          </div>
+          <div id="problem" class="notice" role="alert" hidden></div>
+          <div id="notReady" hidden class="empty">
+            <strong>검사할 원문이 없습니다.</strong>
+            <p>원문을 입력하거나 샘플을 불러오세요.</p>
+            <button class="btn" type="button" id="sampleEmpty">이 형식의 샘플 불러오기</button>
+          </div>
+          <div id="output">
+            <ul id="alerts" class="notice" hidden></ul>
+            <div id="auditPanel" role="tabpanel" aria-labelledby="auditTab">
+              <div class="scores">
+                <div class="score-heading">
+                  <h2>영역별 점수 <span>100점 기준</span></h2>
+                  <button type="button" id="criteria" class="link-btn muted" aria-haspopup="dialog">채점 기준 <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 4 2.3c-1 .7-1.5 1-1.5 2.2m0 3v.1"/></svg></button>
+                </div>
+                <div id="metrics"></div>
+              </div>
+              <div class="filters">
+                <div class="actions" role="group" aria-label="점검 상태 필터">
+                  <button type="button" id="issuesOnly" aria-pressed="true">수정 필요 <span id="issueCount"></span></button>
+                  <button type="button" id="allChecks" aria-pressed="false">전체 <span id="checkCount"></span></button>
+                </div>
+                <select aria-label="진단 영역" id="areaFilter">
+                  <option value="">모든 영역</option>
+                  <option value="seo">SEO</option>
+                  <option value="aeo">AEO</option>
+                  <option value="geo">GEO</option>
+                </select>
+              </div>
+              <div id="findings" role="region" aria-label="세부 점검 항목" tabindex="0"></div>
+            </div>
+            <div id="generatePanel" role="tabpanel" aria-labelledby="generateTab" hidden>
+              <div class="file-section">
+                <h2>수정 파일 <span>배포 전 검토용 초안</span></h2>
+                <p class="hint">원문에서 추출한 정보가 포함됩니다. 공개 가능한 내용인지 검토하세요. 원본 사이트는 변경되지 않습니다.</p>
+                <div class="file-picker" id="filePicker" role="group" aria-label="생성 파일 선택"></div>
+                <div class="file-bar">
+                  <strong id="fileLabel"></strong>
+                  <div class="actions"><button type="button" id="copyFile" class="link-btn">복사</button><button type="button" id="getFile" class="link-btn">다운로드</button></div>
+                </div>
+                <textarea class="mono" id="fileContent" readonly rows="9" spellcheck="false" aria-label="선택 파일 내용"></textarea>
+                <ul id="fileWarnings" class="notice" hidden></ul>
+              </div>
+              <div class="export-options" id="policy">
+                <h3>생성 옵션</h3>
+                <label class="option"><input type="checkbox" id="allowSearch" checked><span>검색용 크롤러 허용<small>OAI-SearchBot · Claude-SearchBot · PerplexityBot</small></span></label>
+                <label class="option"><input type="checkbox" id="allowTraining"><span>모델 학습용 크롤러 허용<small>GPTBot · ClaudeBot</small></span></label>
+                <label class="option"><input type="checkbox" id="includeFullText"><span>llms-full.txt에 공개할 본문 포함<small>개인정보·비공개 문서·저작권을 먼저 확인하세요.</small></span></label>
+                <p class="hint">robots.txt는 도메인 루트에 적용되는 초안입니다. 기존 규칙과 대조하세요. 접근 권한을 보호하는 기능은 아닙니다.</p>
+                <button type="button" class="btn primary" id="exportBottom">전체 ZIP 내보내기</button>
+              </div>
+            </div>
+          </div>
+          <a class="jump" href="#inputPane">원문 입력으로 ↑</a>
+        </section>
+      </div>
+      <p class="disclaimer">점수는 입력 자료에 대한 편집용 지표입니다. 실제 검색 순위나 AI 답변 인용 여부를 예측하지 않습니다.</p>
+    </div>
+    <div class="sw-guide">
+  <div class="sw-guide-grid">
+    <section aria-labelledby="guide"><h2 id="guide">문서를 진단하고 수정 파일을 받는 방법</h2>
+      <p>Signal Workbench는 가입 없이 쓸 수 있는 무료 도구입니다. <a href="https://mooncodes-dev.github.io/signal-workbench/llms-full.txt" target="_blank" rel="noopener noreferrer">수정 파일 7개 목록과 진단 기준</a>을 새 탭에서 확인할 수 있습니다.</p>
+      <ol><li>HTML, 마크다운, 메타 중 원문 형식을 선택하고 샘플을 불러오거나 공개할 문서를 붙여넣으세요.</li><li>페이지 URL과 핵심 엔티티를 입력하세요. 현재 사이트의 robots.txt와 llms.txt가 있다면 해당 내용을 추가하세요.</li><li>진단 결과에서 수정할 항목을 펼쳐 근거와 제안을 읽으세요. 원문 또는 메타 정보를 고치면 점수가 다시 계산됩니다.</li><li>생성 파일에서 검색과 모델 학습 정책을 따로 정하세요. 내용과 경고를 검토하고 파일을 개별 저장하거나 전체 ZIP으로 내려받으세요.</li></ol>
+      <h2 id="areas">SEO, AEO, GEO는 어떻게 다른가요?</h2>
+      <p>SEO는 검색에 필요한 정보, AEO는 직접적인 답변, GEO는 인용 근거와 크롤러 설정을 살펴봅니다.</p>
+      <table><caption>영역별로 먼저 확인할 문제와 진단 기준</caption>
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><th scope="col">영역</th><th scope="col">문제 예시</th><th scope="col">진단 기준</th></tr></thead>
+        <tbody><tr><th scope="row">SEO</th><td>검색 결과가 다른 주소를 가리킬 때</td><td>제목, 설명, OG, 대표 URL, 제목 순서, 이미지 대체 텍스트</td></tr><tr><th scope="row">AEO</th><td>첫 문단에 답이 없을 때</td><td>40~60자 첫 답변, 질문형 제목, FAQPage, HowTo</td></tr><tr><th scope="row">GEO</th><td>수치의 근거와 주체가 불분명할 때</td><td>엔티티 밀도, 수치·표, JSON-LD, AI 크롤러 규칙, llms.txt</td></tr></tbody>
+      </table>
+    </section>
+    <section aria-labelledby="faq"><h2 id="faq">자주 묻는 질문</h2>
+      <div class="sw-guide-answer"><h3>점수는 무엇을 뜻하나요?</h3><p>입력한 문서에서 점검 기준을 충족한 비율입니다. 통과는 1점, 개선은 0.5점, 수정은 0점으로 계산하고 제외 항목을 뺀 뒤 100점으로 환산합니다. 검색 순위나 AI 인용 확률이 아닙니다.</p></div>
+      <div class="sw-guide-answer"><h3>URL만 넣어도 사이트를 검사하나요?</h3><p>아니요. 입력한 문서와 설정만 검사합니다. URL은 대표 주소 비교와 파일 생성에 쓰며 사이트에 접속하지 않습니다.</p></div>
+      <div class="sw-guide-answer"><h3>첫 답변은 왜 40~60자를 권장하나요?</h3><p>핵심 결론을 첫 문단에 넣도록 돕는 편집 기준입니다. 검색 엔진의 필수 조건은 아니며, 필요한 조건이나 예외를 글자 수에 맞춰 지우지 마세요.</p></div>
+      <div class="sw-guide-answer"><h3>AI 검색을 허용하면 모델 학습도 허용되나요?</h3><p>아니요. 생성기의 검색용 정책과 학습용 정책은 별개입니다. OAI-SearchBot과 GPTBot의 규칙을 따로 정할 수 있습니다. 접근 제한이 필요한 자료는 로그인 등으로 보호하세요.</p></div>
+      <div class="sw-guide-answer"><h3>입력한 자료는 어디에 저장되나요?</h3><p>분석은 브라우저 안에서 처리하며 입력 내용을 서버로 전송하지 않습니다. 새로고침 전에 필요한 결과를 저장하세요. 내려받은 파일에는 원문의 일부가 들어갈 수 있습니다.</p></div>
+      <div class="sw-guide-answer"><h3>생성한 파일을 그대로 배포해도 되나요?</h3><p>먼저 기존 파일과 비교하세요. 대표 주소, 공개 가능한 정보, 실제 본문과 구조화 데이터의 일치 여부를 확인하세요. robots.txt는 해당 호스트의 루트에서 관리해야 합니다.</p></div>
+    </section>
+  </div>
+  <nav class="sw-guide-links" aria-label="참고 문서"><strong>공식 안내</strong>
+    <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google 검색과 AI 기능</a>
+    <a href="https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt" target="_blank" rel="noopener noreferrer">robots.txt 적용 범위</a>
+    <a href="https://developers.openai.com/api/docs/bots/" target="_blank" rel="noopener noreferrer">OpenAI</a>
+    <a href="https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener noreferrer">Anthropic</a>
+    <a href="https://docs.perplexity.ai/docs/resources/perplexity-crawlers" target="_blank" rel="noopener noreferrer">Perplexity</a>
+    <a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llms.txt 제안서</a>
+  </nav>
+</div>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <form method="dialog">
+      <header><h2 id="modalTitle">안내</h2><button class="link-btn" type="submit" value="cancel" aria-label="닫기" autofocus>닫기</button></header>
+      <div id="modalBody"></div>
+      <footer id="modalActions"><button class="btn" type="submit" value="cancel">취소</button><button class="btn primary" type="button" id="confirmAction">확인</button></footer>
+    </form>
+  </dialog>
+  <div id="srStatus" class="sr" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

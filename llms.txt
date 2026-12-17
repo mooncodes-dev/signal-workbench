@@ -1,0 +1,8 @@
+# Signal Workbench
+
+> HTML·마크다운과 메타 정보를 분석해 검색·답변·인용 신호를 진단하고 수정 파일을 생성합니다.
+
+## 사용 방법
+
+- [진단 도구 안내와 FAQ](https://mooncodes-dev.github.io/signal-workbench/llms-full.txt): 진단 기준, 입력 형식, 결과와 한계
+- [웹앱](https://mooncodes-dev.github.io/signal-workbench/): 브라우저에서 문서 검사

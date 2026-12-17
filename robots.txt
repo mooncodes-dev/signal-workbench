@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /signal-workbench/
+
+User-agent: OAI-SearchBot
+Allow: /signal-workbench/
+
+User-agent: Claude-SearchBot
+Allow: /signal-workbench/
+
+User-agent: PerplexityBot
+Allow: /signal-workbench/
+
+User-agent: GPTBot
+Allow: /signal-workbench/
+
+User-agent: ClaudeBot
+Allow: /signal-workbench/
+
+Sitemap: https://mooncodes-dev.github.io/signal-workbench/sitemap.xml
